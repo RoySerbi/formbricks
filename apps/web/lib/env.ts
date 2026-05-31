@@ -303,6 +303,15 @@ const parsedEnv = createEnv({
    *
    * 💡 You'll get type errors if not all variables from `server` & `client` are included here.
    */
+  onValidationError: (issues) => {
+    const details = issues
+      .map((issue) => {
+        const field = issue.path.join(".");
+        return `  - ${field}: ${issue.message}`;
+      })
+      .join("\n");
+    throw new Error(`Invalid environment variables:\n${details}`);
+  },
   runtimeEnv: {
     AI_PROVIDER: process.env.AI_PROVIDER,
     AI_MODEL: process.env.AI_MODEL,
